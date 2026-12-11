@@ -18,7 +18,8 @@ TEMPLATE = {
     # NOTEBOOK_SPEC 2.2 §5 (T5S-M2): the pins are installed into an isolated uv environment and every later cell runs in
     # a persistent worker there, so a hosted runtime's preloaded packages never force a restart. The lock is compiled with
     # `uv pip compile pyproject.toml --python-version 3.12 --python-platform x86_64-manylinux_2_28 --generate-hashes
-    # --only-binary :all: -o tutorials/requirements-colab.lock.txt`.
+    # --only-binary :all: -o tutorials/requirements-colab.lock.txt`. The header of the lock names its -c constraints:
+    # this repository's previous lock versions, without transformers, huggingface-hub and tokenizers.
     "isolated_runtime": True,
     "infrastructure_labels": True,
     "managed_python": "3.12.12",
